@@ -13,7 +13,6 @@ format:
 webr:
   packages:
     - tidyverse
-    - Hmisc
 resources:
   - data
 filters:
@@ -735,7 +734,7 @@ ggplot(data = tiles) +
              size = 5) #<2>
 ```
 1. Start by adding a `geom_point` layer.
-2. Now specify the x, y, and size aesthetics.
+2. Now specify the `x`, `y`, and `size` aesthetics.
 
 ```{webr}
 #| exercise: adding-points-ex-1
@@ -877,7 +876,7 @@ ggplot(data = tiles,
 
 Specifying aesthetic mappings in the `ggplot()` function is akin to _setting default aesthetic mappings for all of your geoms to follow_. If needed, you can override those defaults for any subsequent geom layer you specify.
 
-There are lots of other geoms out there to explore! We will learn about many more of them in Part 2 of this course. First, however, we need to learn about _scales_.
+There are lots of other geoms out there to explore! We will learn about many more of them later in this course. First, however, we need to learn about _scales_.
 
 ## Scales and Statistics
 
@@ -907,7 +906,7 @@ Axes and legends are collectively known as **guides** in `ggplot2`. To control g
 
 : Guides and scale function arguments. {#tbl-guides}
 
-![Axes and legend guides. See Table @tbl-guides.](images/scale-guides.png){#fig-guides width="600px"}
+![Axes and legend guides. See @tbl-guides.](images/scale-guides.png){#fig-guides width="600px"}
 
 Let's go into the two main types of scales individually, starting with _location scales_.
 
@@ -1276,7 +1275,7 @@ gradethis::grade_this_code()
 :::
 :::
 
-That's better! But wait - why is _zoom and clip_ (`oob_censor`) and not just _zoom_ (`oob_keep()`) the default behavior? Clipping will make more sense when we discuss statistics in Part 2 of this tutorial.
+That's better! But wait - why is _zoom and clip_ (`oob_censor`) and not just _zoom_ (`oob_keep()`) the default behavior? Clipping will make more sense when we discuss statistics later in this tutorial.
 
 #### Location scales: Axis transformations
 
@@ -1337,10 +1336,10 @@ stemdata |>
 
 The points look the same, but you may notice that (1) the label is now `log_herb_avg`, and (2) the minimum is around -1.5 in this plot, which corresponds to $10^{-1.5} \approx 0.03$ on the previous plot. Thus, the vertical axis is now showing the exponents, which while accurately depicting the log scale can be harder to interpret.
 
-Check out [Section 14.2: Scale transformation](https://ggplot2-book.org/scales-guides.html#scale-transformation) in _ggplot2: Elegant Graphics for Data Analysis_ for a list of common transformations.
+Check out [Section 10.1.7: Transformations](https://ggplot2-book.org/scales-position.html#sec-scale-transformation) in _ggplot2: Elegant Graphics for Data Analysis_ for a list of common transformations.
 
 ::: {.callout-tip title="Can you spare a square root?"}
-*Starting with the plot below and referring to Section 14.2 of the above link, assign a square root mapping of herbivory average to the y aesthetic.*
+*Starting with the plot below and referring to Section 10.1.7 of the above link, assign a square root mapping of herbivory average to the y aesthetic.*
 
 ```{webr}
 #| exercise: spare-square-root-ex-1
@@ -1458,7 +1457,7 @@ ggplot(data = tiles) +
             height = 1,
             linewidth = 2)
 ```
-1. Map the data variable `fill` to the fill aesthetic.
+1. Map the data variable `fill` to the `fill` aesthetic.
 :::
 :::
 
@@ -1483,7 +1482,7 @@ ggplot(data = tiles) +
             height = 1,
             linewidth = 2)
 ```
-1. Map the data variable `fill` to the fill aesthetic.
+1. Map the data variable `fill` to the `fill` aesthetic.
 
 ```{webr}
 #| exercise: mapping-color-ex-1
@@ -1740,7 +1739,7 @@ ggplot(data = tiles) +
                     labels = c("william" = ___, "mary" = ___)) #<2>
 ```
 1. Specify the legend title (`name`).
-2. Set the legend labels for each level of the royalty categorical variable that was mapped to the fill aesthetic.
+2. Set the legend labels for each level of the `royalty` categorical variable that was mapped to the `fill` aesthetic.
 
 :::
 :::
@@ -1771,7 +1770,7 @@ ggplot(data = tiles) +
                     labels = c("william" = "King William", "mary" = "Queen Mary")) #<2>
 ```
 1. Specify the legend title (`name`).
-2. Set the legend labels for each level of the royalty categorical variable that was mapped to the fill aesthetic.
+2. Set the legend labels for each level of the `royalty` categorical variable that was mapped to the `fill` aesthetic.
 
 
 ```{webr}
@@ -1787,7 +1786,7 @@ gradethis::grade_this_code()
 Just as with location scales, we can set limits with the `limits` argument. Since `royalty` is a discrete variable in this case, rather than specifying the limits using a lower and upper bound, we can just specify the limits as a subset of the levels of the `royalty` variable.
 
 ::: {.callout-tip title="Adjust key limits"}
-*Starting with the plot below, set the* `limits` *argument so that only the "Queen Mary" rectangles show. Hint: Use a character vector!*
+*Starting with the plot below, set the* `limits` *argument so that only the "Queen Mary" rectangles are colored. Hint: Use a character vector!*
 
 
 ```{webr}
@@ -2088,9 +2087,9 @@ Once this is complete, we then create rectangles for each category with a minimu
 
 
 ```{webr}
-#| envir: stemdata
 #| exercise: contingency-ex-1
 #| autorun: FALSE
+#| envir: stemdata
 plotdata <- stemdata |>
   group_by(___) |>
   summarize(___)
@@ -2226,7 +2225,7 @@ gradethis::grade_this_code()
 :::
 
 ::: {.callout-tip title="Add labels"}
-*Use the* `labs` *function to set "site" for the x-axis label and "count" for the y-axis label. Also use the correct* `scale` *function to assign the appropriate labels to the x-axis tick marks.*
+*Use the* `labs` *function to set* `site` *for the x-axis label and* `count` *for the y-axis label. Also use the correct* `scale` *function to assign the appropriate labels to the x-axis tick marks.*
 
 
 ```{webr}
@@ -2735,7 +2734,7 @@ gradethis::grade_this_code()
 #| exercise: boxplot-log-ex-1
 #| autorun: FALSE
 #| warning: FALSE
-#| envir: stomata
+#| envir: stemdata
 ggplot(data = stemdata) +
   geom_boxplot(aes(x = site, 
                    y = herb_avg), 
@@ -2761,7 +2760,7 @@ ggplot(data = stemdata) +
 ```{webr}
 #| exercise: boxplot-log-ex-1
 #| check: TRUE
-gradethis::grade_this_code("Remember: the log scale is performed first, and then the boxplot statistics are performed. So the quartiles that you see in the resulting plot are the quartiles of log herbivory.")
+gradethis::grade_this_code("Remember: the log scale is performed first, and then the boxplot statistics are calculated. So the quartiles that you see in the resulting plot are the quartiles of log herbivory.")
 ```
 
 :::
@@ -2818,7 +2817,7 @@ ggplot(data = stemdata) +
                 stat = "boxplot") #<1>
 ```
 1. Add in the boxplot statistic.
-2. Add in the aesthetics that the crossbar needs, starting with `ymin` and `ymax` (they are easier - this will become clear as to why in a bit). Use the _after_stat_ function to signify that we want to assign the computed variables `lower` and `upper` from the boxplot statistic to `ymin` and `ymax`, respectively.
+2. Add in the aesthetics that the crossbar needs, starting with `ymin` and `ymax` (they are easier - this will become clear as to why in a bit). Use the `after_stat` function to signify that we want to assign the computed variables `lower` and `upper` from the boxplot statistic to `ymin` and `ymax`, respectively.
 
 :::
 :::
@@ -2836,8 +2835,8 @@ ggplot(data = stemdata) +
                 stat = "boxplot") #<1>
 ```
 1. Add in the boxplot statistic.
-2. Add in the aesthetics that the crossbar needs, starting with `ymin` and `ymax` (they are easier - this will become clear as to why in a bit). Use the _after_stat_ function to signify that we want to assign the computed variables `lower` and `upper` from the boxplot statistic to `ymin` and `ymax`, respectively.
-3. Now what about `y`? The challenge here is we need to assign it one way in the _start_ stage and another way in the _after_stat_ stage. Use the `stage()` function with the proper arguments to accomplish this. The _start_ stage needs the correct `y` variable for the boxplot statistic to work, but the _after_stat_ stage needs to assign the proper result of the statistic to the `y` aesthetic of the crossbar.
+2. Add in the aesthetics that the crossbar needs, starting with `ymin` and `ymax` (they are easier - this will become clear as to why in a bit). Use the `after_stat` function to signify that we want to assign the computed variables `lower` and `upper` from the boxplot statistic to `ymin` and `ymax`, respectively.
+3. Now what about `y`? The challenge here is we need to assign it one way in the _start_ stage and another way in the _after_stat_ stage. Use the `stage` function with the proper arguments to accomplish this. The _start_ stage needs the correct `y` variable for the boxplot statistic to work, but the _after_stat_ stage needs to assign the proper result of the statistic to the `y` aesthetic of the crossbar.
 :::
 :::
 
@@ -2855,8 +2854,8 @@ ggplot(data = stemdata) +
                 fill = ___) #<4>
 ```
 1. Add in the boxplot statistic.
-2. Add in the aesthetics that the crossbar needs, starting with `ymin` and `ymax` (they are easier - this will become clear as to why in a bit). Use the _after_stat_ function to signify that we want to assign the computed variables `lower` and `upper` from the boxplot statistic to `ymin` and `ymax`, respectively.
-3. Now what about `y`? The challenge here is we need to assign it one way in the _start_ stage and another way in the _after_stat_ stage. Use the `stage()` function with the proper arguments to accomplish this. The _start_ stage needs the correct `y` variable for the boxplot statistic to work, but the _after_stat_ stage needs to assign the proper result of the statistic to the `y` aesthetic of the crossbar.
+2. Add in the aesthetics that the crossbar needs, starting with `ymin` and `ymax` (they are easier - this will become clear as to why in a bit). Use the `after_stat` function to signify that we want to assign the computed variables `lower` and `upper` from the boxplot statistic to `ymin` and `ymax`, respectively.
+3. Now what about `y`? The challenge here is we need to assign it one way in the _start_ stage and another way in the _after_stat_ stage. Use the `stage` function with the proper arguments to accomplish this. The _start_ stage needs the correct `y` variable for the boxplot statistic to work, but the _after_stat_ stage needs to assign the proper result of the statistic to the `y` aesthetic of the crossbar.
 4. Make the fill white to match the boxplot defaults.
 
 :::
@@ -2879,8 +2878,8 @@ ggplot(data = stemdata) +
                 fill = "white") #<4>
 ```
 1. Add in the boxplot statistic.
-2. Add in the aesthetics that the crossbar needs, starting with `ymin` and `ymax` (they are easier - this will become clear as to why in a bit). Use the _after_stat_ function to signify that we want to assign the computed variables `lower` and `upper` from the boxplot statistic to `ymin` and `ymax`, respectively.
-3. Now what about `y`? The challenge here is we need to assign it one way in the _start_ stage and another way in the _after_stat_ stage. Use the `stage()` function with the proper arguments to accomplish this. The _start_ stage needs the correct `y` variable for the boxplot statistic to work, but the _after_stat_ stage needs to assign the proper result of the statistic to the `y` aesthetic of the crossbar.
+2. Add in the aesthetics that the crossbar needs, starting with `ymin` and `ymax` (they are easier - this will become clear as to why in a bit). Use the `after_stat` function to signify that we want to assign the computed variables `lower` and `upper` from the boxplot statistic to `ymin` and `ymax`, respectively.
+3. Now what about `y`? The challenge here is we need to assign it one way in the _start_ stage and another way in the _after_stat_ stage. Use the `stage` function with the proper arguments to accomplish this. The _start_ stage needs the correct `y` variable for the boxplot statistic to work, but the _after_stat_ stage needs to assign the proper result of the statistic to the `y` aesthetic of the crossbar.
 4. Make the fill white to match the boxplot defaults.
 
 ```{webr}
@@ -3609,6 +3608,7 @@ gradethis::grade_this_code("If you specified the limits using scale_y_continuous
 Here's the same plot, but we instead specify the limits in the `scale_y_continuous()` function.
 
 ```{r}
+#| warning: FALSE
 ggplot(stemdata, 
        aes(x = site, 
            y = h_apical)) +
@@ -3897,7 +3897,7 @@ ggplot(data = stemdata) +
   labs(x = NULL, y = NULL) +
   theme_void()
 ```
-1. Use the stage function on the x aesthetic. Which assignments should you make at the start and after_stat stage?
+1. Use the `stage` function on the `x` aesthetic. Which assignments should you make at the `start` and `after_stat` stage?
 
 :::
 :::
@@ -3919,7 +3919,7 @@ ggplot(data = stemdata) +
   labs(x = NULL, y = NULL) +
   theme_void()
 ```
-1. Use the stage function on the x aesthetic. Which assignments should you make at the start and after_stat stage?
+1. Use the `stage` function on the `x` aesthetic. Which assignments should you make at the `start` and `after_stat` stage?
 
 ```{webr}
 #| exercise: donut-plot-ex-1
@@ -3931,7 +3931,7 @@ gradethis::grade_this_code("Great job! You may have used a different shift value
 :::
 :::
 
-Why did we have to use `after_stat` instead of `after_scale`? Because we need to adjust the x aesthetic before the geom computes the rectangle aesthetics xmin and xmax from x (see Step 4 in @fig-stat-pos). By the time you get to the `after_scale` stage, the xmin and xmax aesthetics are already determined.
+Why did we have to use `after_stat` instead of `after_scale`? Because we need to adjust the `x` aesthetic before the geom computes the rectangle aesthetics `xmin` and `xmax` from `x` (see Step 4 in @fig-stat-pos). By the time you get to the `after_scale` stage, the `xmin` and `xmax` aesthetics are already determined.
 
 ## Themes
 
@@ -4499,6 +4499,12 @@ ggplot(data = stemdata,
 ```
 
 Note the `width` argument to `geom_errorbar` which controls their width. If you change the order of the geoms, you will get a common plot called a "dynamite plot."
+
+```{webr}
+#| echo: FALSE
+#| envir: stemdata
+install.packages("Hmisc", quiet = TRUE)
+```
 
 ::: {.callout-tip title="Create a dynamite plot"}
 *Change the order of the geoms to create a dynamite plot.*
